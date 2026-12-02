@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-commerce &amp; Full-Stack Projects | Dinisha Gnyawali</title>
+<meta name="description" content="Three live full-stack projects by Dinisha Gnyawali: Swaad (homemade food marketplace), Glare Beauty Studio (booking platform) and JSearch (job portal for Nepal). Built with Node.js, SQLite, MongoDB and vanilla JavaScript.">
+<meta name="theme-color" content="#0a2427">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Palette and background are identical to the Web Technology page */
+:root{
+  --bg:#081c1f; --bg2:#0e3135;
+  --ink:#eef4ef; --muted:#a9c2bf; --dim:#6f918f;
+  --gold:#f2b134; --sea:#7fd1b9; --coral:#ff7a59;
+  --card:rgba(255,255,255,.05); --line:rgba(255,255,255,.13);
+}
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;color:var(--ink);overflow-x:hidden;display:flex;flex-direction:column;
+  font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:linear-gradient(160deg,var(--bg2),var(--bg) 70%) fixed}
+
+/* background: drifting glows + slow rising dots */
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 28s ease-in-out infinite alternate}
+.g1{width:44vmax;height:44vmax;left:-12vmax;top:-14vmax;background:rgba(127,209,185,.22)}
+.g2{width:36vmax;height:36vmax;right:-10vmax;bottom:-12vmax;background:rgba(242,177,52,.16);animation-duration:36s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.dots{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle,#fff 1px,transparent 1.5px);background-size:46px 46px;
+  animation:rise 18s linear infinite;mask-image:linear-gradient(transparent,#000 40%,transparent)}
+@keyframes rise{to{background-position:0 -46px}}
+
+.wrap{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:clamp(36px,8vh,84px) 20px 24px;flex:1}
+header{text-align:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);
+  padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.tag i{display:flex;gap:4px}.tag i b{width:8px;height:8px;border-radius:50%;display:block}
+.tag i b:nth-child(1){background:#ff9f43}.tag i b:nth-child(2){background:#ff8fb8}.tag i b:nth-child(3){background:#8c9bff}
+h1{margin-top:22px;font:700 clamp(38px,7.2vw,78px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.01em;
+  background:linear-gradient(100deg,#fff 0,#fff 40%,var(--gold) 50%,#fff 60%,#fff 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
+.lead{margin:20px auto 0;color:var(--muted);font-size:clamp(13px,1.5vw,17px);line-height:1.8}
+.lead b{color:#fff;font-weight:600}
+@media(min-width:700px){.lead span{display:block;white-space:nowrap}}
+.facts{margin:26px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.facts span{font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.facts span b{color:var(--gold)}
+
+.shelf{margin-top:clamp(30px,6vh,56px)}
+.shelf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding:0 4px}
+.shelf-head h2{font:600 15px Manrope,sans-serif;color:var(--muted)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}
+.arrows button:hover{background:rgba(255,255,255,.12);border-color:var(--gold)}
+.arrows button:disabled{opacity:.3;cursor:default}
+:is(.arrows button,.btn):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:6px 4px 26px;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+.track::-webkit-scrollbar{height:6px}.track::-webkit-scrollbar-thumb{background:var(--dim);border-radius:6px}
+
+.card{flex:0 0 min(440px,86vw);scroll-snap-align:start;display:flex;flex-direction:column;
+  padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.swaad{--accent:#ff9f43}.glare{--accent:#ff8fb8}.jsearch{--accent:#8c9bff}
+
+.preview{height:190px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--accent) 22%,transparent),rgba(0,0,0,.3) 72%);border:1px solid rgba(255,255,255,.07)}
+.preview svg{width:150px;height:150px;overflow:visible}
+.card h3{margin-top:22px;font:600 26px/1.15 Fraunces,Georgia,serif}
+.role{margin-top:6px;font-size:13px;font-weight:600;color:var(--accent)}
+.card p{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.7;flex:1}
+.nums{margin-top:14px;font-size:12.5px;font-weight:600;color:var(--ink)}
+
+.stack{margin-top:16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.stack em{font-style:normal;font-size:12px;font-weight:600;color:var(--dim);margin-right:2px}
+.stack span{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:5px 12px 5px 10px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.stack span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.html{--c:#ff7a59}.css{--c:#5fb4ff}.js{--c:#ffe25c}.node{--c:#7ddc6f}.sql{--c:#6fc7e0}.mongo{--c:#4fd18b}.pay{--c:#ff9f43}.test{--c:#b46bff}.sec{--c:#ff8fb8}
+
+.actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 14px Manrope,sans-serif;text-decoration:none;padding:12px 22px;border-radius:999px;transition:gap .2s,background .2s}
+.btn.live{color:#06212b;background:var(--accent)}
+.btn.code{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.btn:hover{gap:14px}.btn.code:hover{background:rgba(255,255,255,.12)}
+
+.note{margin:6px auto 0;max-width:620px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--dim)}
+
+/* ---- logo animations ---- */
+.float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.steam path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0;animation:steam 3s ease-in infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-14px)}}
+.bullet{animation:lip 4s ease-in-out infinite}@keyframes lip{0%,15%{transform:translateY(10px)}45%,80%{transform:translateY(0)}100%{transform:translateY(10px)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}
+.spark:nth-of-type(2){animation-delay:.8s}.spark:nth-of-type(3){animation-delay:1.6s}
+@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.lens{animation:scan 4s ease-in-out infinite}@keyframes scan{0%,100%{transform:translateX(-22px)}50%{transform:translateX(22px)}}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:5;
+  max-width:min(92vw,460px);padding:12px 18px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.5;text-align:center;
+  color:var(--ink);background:#0e3135;border:1px solid var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.btn.pending{opacity:.75}
+footer{position:relative;z-index:1;text-align:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+footer p{font-size:12.5px;color:var(--muted)}footer b{color:#fff}
+footer small{display:block;margin-top:3px;font-size:11px;color:var(--dim)}
+footer nav{margin-top:10px;display:flex;justify-content:center;gap:18px}
+footer nav a{font-size:12.5px;font-weight:600;color:var(--sea);text-decoration:none}footer nav a:hover{color:var(--gold);text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}h1{color:#fff;background:none}.steam path{opacity:.5}.spark{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="dots"></div></div>
+
+<div class="wrap">
+  <header>
+    <div class="tag"><i><b></b><b></b><b></b></i>E-commerce &amp; Full-Stack Projects</div>
+    <h1>Dinisha Gnyawali</h1>
+    <p class="lead">
+      <span>Full-stack products with real business rules, built and tested end to end.</span>
+      <span>Open a card to explore the <b>live demo</b>, or read the code on GitHub.</span>
+    </p>
+    <div class="facts"><span><b>3</b> live projects</span><span><b>400+</b> automated tests</span><span>Secure by design</span><span>Responsive on desktop and mobile</span></div>
+  </header>
+
+  <section class="shelf" aria-label="Project catalogue">
+    <div class="shelf-head">
+      <h2>Project catalogue</h2>
+      <div class="arrows">
+        <button id="prev" aria-label="Scroll left">&#8592;</button>
+        <button id="next" aria-label="Scroll right">&#8594;</button>
+      </div>
+    </div>
+
+    <!-- TO EDIT: replace each YOUR-... link below with your real deployed URL and GitHub repo URL. -->
+    <div class="track" id="track">
+
+      <!-- SWAAD -->
+      <article class="card swaad">
+        <div class="preview">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Swaad jar logo">
+            <g class="steam"><path d="M46 22q-5-6 0-12"/><path d="M60 20q-5-6 0-12"/><path d="M74 22q-5-6 0-12"/></g>
+            <g class="float">
+              <rect x="34" y="24" width="52" height="13" rx="5" fill="#f2b134"/>
+              <rect x="28" y="37" width="64" height="72" rx="18" fill="#c8402a"/>
+              <rect x="28" y="37" width="64" height="72" rx="18" fill="none" stroke="#ffd2a0" stroke-opacity=".5" stroke-width="2"/>
+              <circle cx="46" cy="98" r="5" fill="#8fd16a"/><circle cx="62" cy="101" r="5" fill="#ffb347"/><circle cx="76" cy="97" r="5" fill="#8fd16a"/>
+              <rect x="38" y="52" width="44" height="30" rx="8" fill="#fff6e6"/>
+              <text x="60" y="73" text-anchor="middle" font-size="19" font-weight="700" fill="#8f2a1a" font-family="Manrope,'Noto Sans Devanagari',sans-serif">स्वाद</text>
+            </g>
+          </svg>
+        </div>
+        <h3>Swaad</h3>
+        <div class="role">Homemade Nepali food marketplace</div>
+        <p>An e-commerce platform that empowers home-based producers to sell pickles, jams, titaura, and other homemade products through a single storefront. Customers can discover artisan-made goods, make secure payments via eSewa or Cash on Delivery, and track orders from purchase to delivery..</p>
+        <div class="nums">3 roles &middot; 79 API routes &middot; 169 automated tests</div>
+        <div class="stack"><em>Built with</em><span class="html">HTML</span><span class="css">CSS</span><span class="js">JavaScript</span><span class="node">Node.js</span><span class="sql">SQLite</span><span class="pay">eSewa</span></div>
+        <div class="actions">
+          <a class="btn live" href="https://YOUR-SWAAD.onrender.com" target="_blank" rel="noopener">Open live demo &rarr;</a>
+          <a class="btn code" href="https://github.com/dinishaagit36/YOUR-SWAAD-REPO" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+
+      <!-- GLARE -->
+      <article class="card glare">
+        <div class="preview">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Glare lipstick logo">
+            <path class="spark" d="M24 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe25c"/>
+            <path class="spark" d="M96 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fff"/>
+            <path class="spark" d="M98 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ff8fb8"/>
+            <g class="float">
+              <g class="bullet"><path d="M50 62V34q0-8 8-12l6 4q6 4 6 12v24z" fill="#e0457b"/><path d="M50 34q0-8 8-12l2 1-6 14z" fill="#ff8fb8" opacity=".7"/></g>
+              <rect x="46" y="60" width="28" height="12" rx="2" fill="#f2b134"/>
+              <rect x="44" y="72" width="32" height="38" rx="5" fill="#1d3b4d" stroke="#f2b134" stroke-width="2"/>
+              <text x="60" y="97" text-anchor="middle" font-size="18" font-weight="700" fill="#f2b134" font-family="Fraunces,Georgia,serif">G</text>
+            </g>
+          </svg>
+        </div>
+        <h3>Glare Beauty Studio</h3>
+        <div class="role">Online booking platform</div>
+        <p>A makeup studio platform that enables clients to browse services, choose their preferred stylist, and book appointments in minutes. A refundable deposit system helps reduce no-shows, while a centralized dashboard allows the studio to manage bookings and review job applications efficiently..</p>
+        <div class="nums">77 services &middot; 18 API endpoints &middot; 108 automated tests</div>
+        <div class="stack"><em>Built with</em><span class="html">HTML</span><span class="css">CSS</span><span class="js">JavaScript</span><span class="node">Node.js</span><span class="sql">SQLite</span><span class="test">Playwright</span></div>
+        <div class="actions">
+          <a class="btn live" href="https://YOUR-GLARE.onrender.com" target="_blank" rel="noopener">Open live demo &rarr;</a>
+          <a class="btn code" href="https://github.com/dinishaagit36/YOUR-GLARE-REPO" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+
+      <!-- JSEARCH -->
+      <article class="card jsearch">
+        <div class="preview">
+          <svg viewBox="0 0 120 120" role="img" aria-label="JSearch briefcase and magnifier logo">
+            <g class="float">
+              <path d="M44 52v-8a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v8" fill="none" stroke="#8c9bff" stroke-width="6" stroke-linecap="round"/>
+              <rect x="22" y="52" width="76" height="52" rx="10" fill="#3b4bbd"/>
+              <rect x="22" y="72" width="76" height="6" fill="#2a3690"/>
+              <rect x="54" y="68" width="12" height="14" rx="3" fill="#f2b134"/>
+              <g class="lens"><g transform="translate(60 80)">
+                <circle r="17" fill="rgba(140,155,255,.25)" stroke="#fff" stroke-width="5"/>
+                <path d="M12 12l16 16" stroke="#ff7a59" stroke-width="7" stroke-linecap="round"/>
+              </g></g>
+            </g>
+          </svg>
+        </div>
+        <h3>JSearch</h3>
+        <div class="role">Job portal for Nepal</div>
+        <p>A modern recruitment platform that enables job seekers to build profiles and apply for jobs effortlessly. Employers can publish vacancies, evaluate applicants, and move candidates seamlessly from review to hire, while administrators ensure the accuracy and integrity of all job postings..</p>
+        <div class="nums">3 roles &middot; 82 test cases &middot; 129 automated tests</div>
+        <div class="stack"><em>Built with</em><span class="html">HTML</span><span class="css">CSS</span><span class="js">JavaScript</span><span class="node">Node.js</span><span class="mongo">MongoDB</span><span class="sec">JWT</span></div>
+        <div class="actions">
+          <a class="btn live" href="https://YOUR-JSEARCH.onrender.com" target="_blank" rel="noopener">Open live demo &rarr;</a>
+          <a class="btn code" href="https://github.com/dinishaagit36/YOUR-JSEARCH-REPO" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </article>
+
+    </div>
+    <p class="note"><i>Demos run on free hosting. If a demo sleeps, the first load can take up to a minute.<b>Thank you for waiting!!</b></i></p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <p>&copy; <span id="yr">2025</span> <b>Dinisha Gnyawali</b>. All rights reserved.</p>
+  <small>Personal Full-stack e-commerce projects built with <i> HTML, CSS, JavaScript, Node.js, SQLite and MongoDB</i></small>
+  <nav aria-label="Contact"><a href="https://www.linkedin.com/in/dinisha-gnyawali-9b1042317/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dinishaagit36" target="_blank" rel="noopener">GitHub</a></nav>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var t=document.getElementById('track'),p=document.getElementById('prev'),n=document.getElementById('next');
+  function step(){var c=t.querySelector('.card');return c?c.offsetWidth+24:300;}
+  function sync(){
+    p.disabled=t.scrollLeft<=4;
+    n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
+    document.querySelector('.arrows').style.visibility=t.scrollWidth>t.clientWidth+4?'visible':'hidden';
+  }
+  p.onclick=function(){t.scrollBy({left:-step()})};
+  n.onclick=function(){t.scrollBy({left:step()})};
+  t.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  sync();
+
+  /* Buttons whose link still contains YOUR-... get a friendly message instead of a broken page */
+  var toast=document.getElementById('toast'),tm;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('show')},3500);}
+  document.querySelectorAll('a.btn').forEach(function(a){
+    if(/YOUR-/i.test(a.getAttribute('href'))){
+      a.classList.add('pending');
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        say(a.classList.contains('live')?'Live demo link is not added yet. Edit the href in index.html.':'GitHub link is not added yet. Edit the href in index.html.');
+      });
+    }
+  });
+  /* Keyboard: left/right arrows scroll the catalogue */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&!n.disabled)n.click();
+    if(e.key==='ArrowLeft'&&!p.disabled)p.click();
+  });
+})();
+</script>
+</body>
+</html>
