@@ -2,7 +2,7 @@
 
 Portfolio page by **Dinisha Gnyawali** showcasing three full-stack projects, each with a live demo and source code.
 
-**Live page:** https://dinishaagit36.github.io/ecommerce-portfolio/
+**Live page:** https://dinishaagit36.github.io/Ecommerce-Portfolio/
 
 | Project | What it is | Stack | Tests |
 |---|---|---|---|
